@@ -23,8 +23,9 @@ const config = {
 
 
 // Connect to database
-sql.connect(config).then(() => {
+let pool=sql.connect(config).then((pool) => {
     console.log("Connected to Azure SQL");
+    return pool
 }).catch(err => console.log(err));
 
 
