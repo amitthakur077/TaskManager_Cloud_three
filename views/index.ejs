@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Task Manager</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<h1>Task Manager (Azure SQL)</h1>
+
+<form action="/add" method="POST">
+
+    <input type="text" name="title" placeholder="Task Title" required>
+
+    <input type="text" name="description" placeholder="Description" required>
+
+    <button type="submit">Add Task</button>
+
+</form>
+
+<hr>
+
+<h2>Task List</h2>
+
+<ul>
+    <% tasks.forEach(task => { %>
+
+        <li>
+            <b><%= task.title %></b>
+            <br>
+            <%= task.description %>
+            <br>
+            <a href="/delete/<%= task.id %>">Delete</a>
+        </li>
+
+    <% }) %>
+</ul>
+
+</body>
+</html>
